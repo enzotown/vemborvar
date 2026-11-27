@@ -1,0 +1,23 @@
+# Vem bor var? — en mening per rad, läses in av verktyg/rost.py
+Vem bor var?
+Dra djuret till dess bo!
+Alla har hittat hem!
+Bra jobbat! Nu kan du alla bon.
+Var bor fågeln?
+Fågeln bor i boet!
+Här bor inte fågeln. Prova igen!
+Var bor räven?
+Räven bor i grytet!
+Här bor inte räven. Prova igen!
+Var bor ugglan?
+Ugglan bor i hålan!
+Här bor inte ugglan. Prova igen!
+Var bor myrorna?
+Myrorna bor i stacken!
+Här bor inte myrorna. Prova igen!
+Var bor biet?
+Biet bor i kupan!
+Här bor inte biet. Prova igen!
+Var bor grodan?
+Grodan bor i dammen!
+Här bor inte grodan. Prova igen!

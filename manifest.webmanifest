@@ -1,0 +1,16 @@
+{
+  "name": "Vem bor var?",
+  "short_name": "Vem bor var",
+  "description": "Dra varje djur till sitt bo: bo, gryt, håla, stack, kupa, damm.",
+  "lang": "sv",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#dcefdd",
+  "theme_color": "#dcefdd",
+  "icons": [
+    { "src": "icon-180.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
