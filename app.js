@@ -471,8 +471,9 @@ function drawBg() {
 
   // sol
   const sunR = Math.min(W, H) * 0.055;
-  el(W * 0.10, H * 0.075, sunR, sunR, 'rgba(255,231,150,.85)');
-  el(W * 0.10, H * 0.075, sunR * 0.7, sunR * 0.7, COL.sun);
+  const sunX = Math.max(W * 0.10, 84 + sunR);
+  el(sunX, H * 0.075, sunR, sunR, 'rgba(255,231,150,.85)');
+  el(sunX, H * 0.075, sunR * 0.7, sunR * 0.7, COL.sun);
 
   // moln
   el(W * 0.72, H * 0.10, W * 0.055, H * 0.026, 'rgba(255,255,255,.72)');
@@ -689,7 +690,7 @@ function drawIntro() {
 
 function drawSpel() {
   drawBg();
-  text('Vem bor var?', W * 0.045, L.top, L.titleFs, COL.dim, 'left');
+  text('Vem bor var?', Math.max(W * 0.045, 84), L.top, L.titleFs, COL.dim, 'left');
   drawKotten(W - L.kW * 0.60, H * 0.028 + L.kW * 0.80, L.kW * 0.80, true);
 
   drawMedaljer();
