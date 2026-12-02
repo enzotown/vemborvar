@@ -218,12 +218,14 @@ const DJUR = {
   },
   rav() {
     // sittande räv
-    el(-26, 22, 16, 12, '#f2e6d4');
+    // a big bushy tail with a white tip, curling up behind the body
     ctx.beginPath();
-    ctx.moveTo(-18, 16); ctx.quadraticCurveTo(-46, 10, -40, -14);
-    ctx.quadraticCurveTo(-34, 4, -12, 12); ctx.closePath();
+    ctx.moveTo(-10, 34); ctx.quadraticCurveTo(-56, 34, -48, -4);
+    ctx.quadraticCurveTo(-44, -22, -34, -20);
+    ctx.quadraticCurveTo(-30, 8, -8, 14); ctx.closePath();
     ctx.fillStyle = '#e2803f'; ctx.fill();
-    el(-38, -12, 10, 9, '#fbf3e6');
+    ctx.strokeStyle = '#c96b34'; ctx.lineWidth = 2; ctx.stroke();
+    el(-41, -14, 9, 8, '#fbf3e6');
     el(0, 16, 22, 20, '#e2803f');
     el(6, 22, 13, 12, '#fbf3e6');
     el(4, -10, 20, 18, '#e8873f');
@@ -269,8 +271,10 @@ const DJUR = {
     el(-44, -23, 2.2, 2.2, '#3b2f2a');
   },
   bi() {
-    el(-16, -12, 16, 11, 'rgba(255,255,255,.72)');
-    el(2, -14, 15, 10, 'rgba(255,255,255,.62)');
+    // see-through wings with an edge, so they show on a light background
+    ctx.strokeStyle = '#8fb8cc'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.ellipse(-8, -16, 15, 10, -0.5, 0, Math.PI * 2); ctx.fillStyle = 'rgba(200,232,246,.9)'; ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(8, -16, 13, 9, 0.4, 0, Math.PI * 2); ctx.fillStyle = 'rgba(200,232,246,.8)'; ctx.fill(); ctx.stroke();
     el(0, 6, 22, 17, '#f5d76e');
     ctx.fillStyle = '#3b2f2a';
     [-6, 4, 14].forEach(x => { rr(x - 2, 6 - 15, 4.4, 30, 2); ctx.fill(); });
@@ -279,7 +283,7 @@ const DJUR = {
     ctx.strokeStyle = '#3b2f2a'; ctx.lineWidth = 2.4; ctx.lineCap = 'round';
     ctx.beginPath(); ctx.moveTo(-24, -6); ctx.lineTo(-30, -18); ctx.stroke();
     el(-31, -19, 2.4, 2.4, '#3b2f2a');
-    tri([26, 4], [38, 8], [26, 12], '#3b2f2a');
+    tri([20, 2], [32, 6], [20, 10], '#3b2f2a');
   },
   groda() {
     el(0, 16, 30, 20, '#7cb85f');
