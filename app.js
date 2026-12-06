@@ -8,6 +8,8 @@
 'use strict';
 
 const cv = document.getElementById('c');
+// Skolappar's snippet (kotten.js from skolappar.org): anonymous counts of rounds for class mode
+const report = (name, value) => window.skolappar?.event(name, value);
 const ctx = cv.getContext('2d');
 
 const COL = {
@@ -762,6 +764,7 @@ function nyrRunda() {
   G.hem = shuffle(val.map(p => ({ ...p, klar: false })));
   G.djur = shuffle(val.map(p => ({ ...p, klar: false })));
   G.drag = null; G.flyg = []; G.misses = 0; G.until = 0;
+  report('round_start');
   layout();
   const forsta = G.djur[Math.floor(Math.random() * G.djur.length)];
   setTimeout(() => { if (G.screen === 'spel') speak(ROST.hjalp); }, 900);
@@ -793,6 +796,7 @@ function slapp(i, x, y) {
   const h = G.hem[traff];
   if (h.bo !== d.bo) {
     G.misses++;
+    if (!d.missed) { d.missed = true; report('hint'); }
     SND.fel();
     d.skaka = G.t;
     speak(d.fel, true);
@@ -808,6 +812,7 @@ function slapp(i, x, y) {
 
   const kvar = G.djur.filter(p => !p.klar).length;
   if (kvar === 0) {
+    report('round_done', Math.round(G.djur.filter(p => !p.missed).length * 100 / G.djur.length));
     G.until = G.t + 3.2;
     SND.win();
     setTimeout(() => {
